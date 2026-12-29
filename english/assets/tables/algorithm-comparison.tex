@@ -1,0 +1,34 @@
+\begin{table}[!ht]
+\centering\small
+\caption{Evidence from deep control. Each row identifies the component or combination of components that the experiment can assess. Scores are specific to the task.}
+\label{tab:algorithms}
+\begin{tabular}{@{}P{.21\linewidth}P{.39\linewidth}P{.35\linewidth}@{}}
+\toprule
+\displayhead{Study and task} & \displayhead{Reported contrast or result} & \displayhead{Interpretation}\\
+\midrule
+Champion et al. \paperref{Q3-19}\newline dSprites &
+With EFE the shallower model scored \(-0.02\) at preference weight 1 and 0.47--0.66 at weights 1,000--5,000. With a deeper critic the latter range was 0.94--0.97. &
+Compare weights at fixed critic depth. The observed score ranges span settings, so they do not measure variation across runs.\\
+\addlinespace
+Millidge \paperref{Millidge2020}\newline Gym tasks &
+Removing policy entropy lowered mean performance and some runs collapsed. Removing the transition model and epistemic value together had little effect. &
+The two removals test different components. The joint removal cannot isolate epistemic value.\\
+\addlinespace
+Tschantz et al. \paperref{Tschantz2020}\newline MountainCar, Pendulum and Hopper &
+The authors studied exploration without reward separately from exploitation against deep deterministic policy gradient. &
+Only extrinsic value entered the exploitation comparison, which also varied access to a learned dynamics model.\\
+\addlinespace
+Çatal et al. \paperref{Catal2020}\newline MountainCar and CarRacing &
+State space models used offline data from random actions or seven human demonstrations. The deep Q-network collected data while learning. &
+The data available to the agents differed. The entropy weight also varied across environments.\\
+\addlinespace
+Ueltzhöffer \paperref{S14}\newline Mountain Car &
+An agent trained with evolution strategies minimized VFE in a partially observable task with a goal prior active for \(t>20\). &
+Solving the task demonstrates feasibility. There was no RL comparator.\\
+\addlinespace
+Akgül et al. \paperref{Q3-28}\newline Dog-Run &
+Mean final return over ten repetitions was \(382.27\pm56.21\) for distributional AIF and \(260.35\pm35.76\) for distributional TD3 (mean \(\pm\) standard deviation). &
+The implementation omitted an explicit EFE objective. The results describe final performance after 1.5 million interactions.\\
+\bottomrule
+\end{tabular}
+\end{table}

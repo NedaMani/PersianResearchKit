@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Mean discounted returns reported for two RockSample problems. Higher values indicate better performance within a problem. The original and later POMCP results are distinct runs.}
+\label{tab:rock}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\displayhead{Planner and source} & \displayhead{RockSample(7,8)} & \displayhead{RockSample(11,11)}\\
+\midrule
+AcT with heuristic policy \paperref{Maisto2025} & 18.35 & 15.71\\
+POMCP, Silver and Veness \paperref{S22} & 20.71 & 20.01\\
+POMCP, Ye et al. \paperref{Q3-30} & 16.80 & 18.10\\
+DESPOT, Ye et al. \paperref{Q3-30} & 20.93 & 21.75\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{.99\linewidth}\footnotesize
+AcT means cover 1,000 executions. Ye et al. used one second per action for both planners and also reproduced the published numbers of Silver and Veness in parentheses in their Table~1. Only the last two rows share the evaluation setup of Ye et al.
+\end{minipage}
+\end{table}

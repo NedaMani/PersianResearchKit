@@ -1,0 +1,44 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Where comparisons are most informative}
+
+A cue can arrive too late, fade from memory or be too costly to use in planning. Moving a cue past an irreversible decision removes its instrumental value in the two-door example. Shortening a memory window in the T-maze leaves the agent willing to visit the cue but less able to reach the goal \paperref{S19}. Restricting tree search can prevent a planner from evaluating the very response that would make the cue worth acquiring \paperref{Laouar2026}. A low return can therefore coexist with frequent information seeking. Recording both acquisition and subsequent use helps locate the difficulty.
+
+The interpretation of rapid adaptation depends on a different control. Frozen Lake compares agents with different representations of recurring contexts \paperref{Q3-13}. The switching bandits hold the learner fixed and reveal differences among action rules that depend on the rate of change \paperref{S01}. Taken together, these studies suggest a way to interpret the difference between a stationary and a changing benchmark. If a performance gap shrinks when both agents can retrieve the same contexts, the original gap provides weaker evidence for an advantage of the objective itself. The reviewed results do not tell us how much it would shrink.
+
+Human choices add a further distinction. A purchase after commitment can rule out a purely instrumental account under the single-round assumptions. It leaves anticipation and aversion to prolonged uncertainty in play \paperref{S12,Q2-11,S15}. Similarly, two models can agree on the most likely response yet assign it probabilities of 0.55 and 0.90. Accuracy treats them alike. A probability score can distinguish them, but a better score alone cannot identify the motive. A useful test also specifies where the competing explanations predict different behavior.
+
+\subsection{Limits of this survey}
+
+The selected literature gives more direct evidence about cue use and task-specific performance than about adaptation to previously unseen rules. Several of the most informative contrasts involve stationary tasks, including the three-ball simulations and the lottery experiments. They help distinguish mechanisms but cannot establish robustness under volatility. Differences in prior knowledge, implementations and budgets also limit comparisons across benchmarks. We have not rerun the agents or refitted the behavioral models.
+
+The five direct human comparisons cover a narrow set of tasks. Two draw on the same cohort project, and subgroup selection changes the interpretation of one ranking (Table~\ref{tab:human}). Counting studies that favor a model would obscure these dependencies and the different criteria used. The missing search history further limits any claim about the balance of evidence beyond this collection.
+
+\section{Open questions and proposed tests}
+\label{sec:adjudication}
+
+We propose three tests and distinguish two ways of comparing agents. Replaying a common history tests how each agent would act given the same evidence. Free interaction tests how the consequences of those actions accumulate. A policy that performs well on replay may lead the agent into states poorly represented in the replay data. Appendix~\ref{sec:protocol} specifies controls for both comparisons and a separate procedure for predicting human choices.
+
+\subsection{Does commitment to a rule delay recovery?}
+
+The three-ball simulations reward rapid discovery of a stable rule \paperref{Friston2026}. To test the cost of commitment, we propose exchanging the success probabilities of two actions after a stable period in a task with two latent rules and binary outcomes. Agents would know the prior probability of change but receive no announcement of the reversal. Within an agent using Bayesian model reduction, the manipulation would be whether counts are reinforced after rule selection. The planner, change model and selection threshold would stay fixed. Reinforcement strength and the post-reversal evaluation window would be specified in advance.
+
+The primary outcome would be cumulative regret over that window, summing the difference between the expected reward of the best action under the true rule and that of the chosen action. Higher regret after reinforcement would support the hypothesized cost of commitment. Measuring regret before reversal would reveal any benefit during stability.
+
+In a separate test, AcT~\paperref{Maisto2025} and VOIMCP~\paperref{Laouar2026} could share a context learner, priors, observation model and horizon. Comparing either planner with a version of BA-POMCP~\paperref{Katt2017} extended to include adaptive forgetting would test complete agents.
+
+\subsection{Which exploration incentive helps after a shift?}
+
+The ablations in deep control leave policy entropy and information gain partly entangled with the generative model \paperref{Millidge2020,Q3-19}. Within a shared architecture for partially observable online control, we would independently switch policy entropy and the epistemic term on or off. All four conditions would use the same initial data, training procedure and model architecture, without offline demonstrations. After an abrupt change, we would compare return over a prespecified interaction window. Comparing the effect of adding information gain with and without entropy regularization would reveal whether the two incentives interact. Estimating the contribution of the generative model itself would require a separate manipulation.
+
+\subsection{Can a model predict how exploration changes with the horizon?}
+
+Schwartenbeck et al. \paperref{Schwartenbeck2019} suggest that the relative weight of information may need to vary with the horizon. We propose comparing a multistep AIF model with and without inverse discounting of information against a reward-based model using the same learner and response rule. The repeated Horizon Task \paperref{S08,S18} would allow a forward comparison of choice probabilities by horizon (Appendix~\ref{sec:protocol}).
+
+The first free choice offers a more specific test. For equal sampling, the models should predict the change in slope between horizons one and six. For unequal sampling, they should predict the shift in the indifference point toward accepting a lower observed reward for the less sampled option. A model could improve its average score by learning a participant's side preference while missing both effects. Reporting the two contrasts alongside the score would expose that failure.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+In the two-door example, the cue is worth its one-unit price both when the prize stays put and when it is certain to switch. What matters is whether the player can predict the final location well enough to act. Across the studies reviewed here, memory, knowledge of recurring contexts and search depth all affect that opportunity. A single observed choice rarely distinguishes the value of knowing from the value of acting on what is known. The most informative comparisons of active inference and reinforcement learning specify what each agent could infer, which later choices it could revise and how the comparison would change if that opportunity disappeared.

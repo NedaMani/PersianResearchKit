@@ -1,13 +1,47 @@
 \begin{figure*}[t]
 \centering\small
-\begin{tabular}{@{}rccccr@{}}
+\begin{minipage}[c]{.48\linewidth}\centering
+\textbf{الف. زمان‌بندی یک سرنخ خریداری‌شده}\par\medskip
+\begin{tabular}{@{}rcc@{}}
 \toprule
-زمان وصول & ۱. آغاز & ۲ & ۳ & ۴. پایان & در صورت خریدِ سرنخ\\
+مرحله & به‌موقع & دیرهنگام\\
 \midrule
-پیش از حدس & سفارش & وصول خبر & ثبت حدس & تسویه & ناخالص ۸، خالص ۷\\
-پس از حدس & سفارش & ثبت حدس & وصول خبر & تسویه & ناخالص ۵، خالص ۴\\
+۱ & پرداخت ۱ & پرداخت ۱\\
+۲ & مشاهدهٔ سرنخ & حدس\\
+۳ & حدس & مشاهدهٔ سرنخ\\
+۴ & گشودن در & گشودن در\\
+\midrule
+بازده خالص در \(h=0\) & ۷ & ۴\\
 \bottomrule
 \end{tabular}
-\caption{دو در در محیط ثابت (\(h=0\))، از راست به چپ. بازده مورد انتظارِ رد پیشنهاد ۵ و هزینهٔ خرید ۱ است. به‌ترتیب ردیف‌ها، ارزش ناخالص خبر ۳ و صفر، مازاد خرید ۲ و \(\!-1\) و ارزش اختیار خرید ۲ و صفر است. برای محیط متغیر، معادله‌های~\eqref{eq:door-policy} و~\eqref{eq:door-value} ملاک‌اند.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\centering
+\textbf{ب. ارزش ناخالص یک سرنخ به‌موقع}\par\smallskip
+\begin{latin}\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(198,128)
+\put(20,29){\vector(1,0){166}}
+\put(20,29){\vector(0,1){87}}
+\put(0,25){\makebox(14,8)[r]{\rl{۰}}}
+\put(0,50){\makebox(14,8)[r]{\rl{۱}}}
+\put(0,75){\makebox(14,8)[r]{\rl{۲}}}
+\put(0,100){\makebox(14,8)[r]{\rl{۳}}}
+\multiput(18,54)(0,25){3}{\line(1,0){4}}
+\multiput(20,54)(5,0){32}{\line(1,0){3}}
+\put(77,59){\makebox(42,9){\rl{قیمت}}}
+\multiput(72,29)(0,4){6}{\line(0,1){2}}
+\multiput(124,29)(0,4){6}{\line(0,1){2}}
+\linethickness{1.1pt}
+\qbezier(20,104)(59,66.5)(98,29)
+\qbezier(98,29)(137,66.5)(176,104)
+\put(72,54){\circle*{4}}\put(124,54){\circle*{4}}
+\put(10,15){\makebox(20,8){\rl{۰}}}\put(62,15){\makebox(20,8){\(1/3\)}}
+\put(88,15){\makebox(20,8){\(1/2\)}}\put(114,15){\makebox(20,8){\(2/3\)}}
+\put(166,15){\makebox(20,8){\rl{۱}}}
+\put(20,-2){\makebox(156,12){\rl{احتمال جابه‌جایی \lr{\(h\)}}}}
+\end{picture}
+\end{latin}
+\end{minipage}
+\caption{مثال دو در. بازده‌ها امید ریاضی بر حسب واحدهای پاداش‌اند. حدس‌زدن بدون سرنخ ۵ واحد عایدی دارد. خط پیوسته بهبود نسبت به حدس‌زدن پیش از پرداخت، یعنی \(B(h)=3|1-2h|\)، را می‌دهد. در دو نقطهٔ مشخص‌شده این بهبود دقیقاً قیمت را پوشش می‌دهد.}
 \label{fig:doors}
 \end{figure*}

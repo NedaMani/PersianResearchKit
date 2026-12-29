@@ -1,0 +1,101 @@
+\appendix
+\section{Technical distinctions among objectives}
+\label{sec:technical}
+
+\subsection{Belief rewards and trajectory entropies}
+
+The fully observed counterpart of Equation~\eqref{eq:pomdp-bellman} uses transition probabilities \(T(s'\mid s,a)\) and terminal value \(V_H^\ast=0\). For \(t=0,\ldots,H-1\) its Bellman equation is
+\begin{equation}\label{eq:bellman-mdp}
+V_t^\ast(s) = \max_{a \in A} \Bigl\{ R(s,a) + \gamma \sum_{s' \in S} T(s'\mid s,a) V_{t+1}^\ast(s') \Bigr\}
+\end{equation}
+Averaging the immediate reward in Equation~\eqref{eq:bellman-mdp} over hidden states gives a useful constraint. For a fixed action in a standard POMDP, the immediate reward is linear in belief. The optimal value need not be linear. With finite spaces and a finite horizon it is the upper envelope of finitely many linear functions, hence piecewise linear and convex \paperref{Q1-21}.
+
+A reward such as negative belief entropy cannot generally be obtained by averaging fixed state rewards over the same state space. Araya et al. \paperref{Araya2010} allow the reward to depend directly on belief. Switching to \(n\) steps remaining, with \(V_0=0\), gives
+\begin{equation}\label{eq:rho-pomdp-araya}
+\begin{aligned}
+V_n(b) = \max_{a \in A} \Bigl\{ &\rho(b,a) \\
+&+ \gamma \sum_{o} P(o\mid b,a)\, V_{n-1}\bigl(\mathcal{B}(b,a,o)\bigr) \Bigr\}
+\end{aligned}
+\end{equation}
+In Equation~\eqref{eq:rho-pomdp-araya}, convexity of \(\rho\) in \(b\) for each action preserves convexity of the value. A piecewise linear representation of a smooth convex reward may require approximation. If the uniform reward error is at most \(\epsilon\), the return of each policy changes by at most \(\epsilon\sum_{j=0}^{n-1}\gamma^j\). Taking the maximum over policies preserves this bound on value error. It accounts only for reward approximation.
+
+Molloy and Nair \paperref{Molloy2024} consider a different entropy cost. For a finite model let \(X^T,Y^T\) denote states and observations from zero through \(T\), and \(U^{T-1}\) the preceding controls. Write \(J_\mu^T\) for expected stage and terminal costs under policy \(\mu\) at horizon \(T\). Their objective is
+\begin{equation}\label{eq:entropy-cost}
+\begin{aligned}
+\inf_\mu\,\mathbb E_T\bigl[&J_\mu^T+\beta H_\mu(X^T\mid Y^T,U^{T-1})\\
+&+\lambda H_\mu(Y^T,U^{T-1})\bigr]
+\end{aligned}
+\end{equation}
+In Equation~\eqref{eq:entropy-cost}, \(\beta,\lambda\geq0\) weight smoother entropy and joint input--output entropy, respectively. Neither measures the entropy of the current action distribution alone. With \(\Pr(T=t)=(1-\gamma)\gamma^t\) for \(t\geq0\) and \(0<\gamma<1\), the process continues with probability \(\gamma\) and stops with probability \(1-\gamma\).
+
+Theorems~3.1 and~3.2 of Molloy and Nair \paperref{Molloy2024} give a discounted belief-space problem with a stationary deterministic optimal policy and continuous, concave stage cost and value in belief. When \(\beta=\lambda\), the chain rule combines the two entropies into the joint entropy of all three trajectories. In their Theorem~4.1 reformulation, dropping a policy-independent constant then leaves a stage cost linear in belief for each action.
+
+\subsection{Present inference and alternative future objectives}
+
+For an observation \(o_t\), prior \(P(s_t)\) conditional on the past and approximate belief \(Q(s_t)\), the single-step VFE is \paperref{Q2-17,Q1-15}
+\[
+ F[Q,o_t]=D_{\mathrm{KL}}(Q(s_t)\parallel P(s_t))
+ -\mathbb E_{Q(s_t)}[\ln P(o_t\mid s_t)]
+\]
+By Bayes' rule this equals \(-\ln P(o_t)+D_{\mathrm{KL}}(Q(s_t)\parallel P(s_t\mid o_t))\). For a Gaussian likelihood of fixed covariance, the negative log likelihood is half the squared prediction error weighted by the inverse covariance, up to a constant. This algebraic identity needs no Laplace approximation. Friston and Kiebel \paperref{Friston2009} use that additional approximation in deriving predictive coding updates.
+
+To compare future objectives we follow Millidge et al. \paperref{Millidge2021} and specify the distributions explicitly. Suppress the policy and time indices and use one discrete predictive joint \(Q(o,s)\) and a desired joint \(\tilde p(o,s)\) positive wherever \(Q\) is positive. The free energy of the future (FEF) averages \(\ln Q(s\mid o)-\ln\tilde p(o,s)\) under \(Q\). EFE averages \(\ln Q(s)-\ln\tilde p(o,s)\). Subtracting these expressions gives
+\[
+\mathrm{EFE}=\mathrm{FEF}-I_Q(S;O)
+\]
+For \(\tilde p(o,s)=P(o\mid C)Q(s\mid o)\), EFE takes the form in Equation~\eqref{eq:efe-decomp}. In a likelihood decomposition with prior \(Q(s)\), FEF contains positive information gain, but the accompanying extrinsic term changes too. Reversing the sign of a single term in isolation would compare different objectives.
+
+The free energy of the expected future (FEEF) compares joint distributions \paperref{Millidge2021,Kuhn2026}.
+\begin{equation}\label{eq:feef}
+\mathrm{FEEF}(\pi)_\tau = D_{\mathrm{KL}}\bigl[Q(o_\tau, s_\tau \mid \pi) \parallel \tilde{p}(o_\tau, s_\tau)\bigr]
+\end{equation}
+With the same distributions, \(\ln Q(o,s)=\ln Q(s)+\ln Q(o\mid s)\), so
+\[
+\mathrm{FEEF}=\mathrm{EFE}-H_Q(O\mid S)
+\]
+Policies can differ in conditional observation entropy and hence in their rankings. In a separate comparison, Champion et al. \paperref{Q1-19} show in their Equation~5.5 that state risk plus ambiguity bounds the observation-based criterion from above when the predictive and target observation laws conditional on state coincide. That bound depends on the specified joint models.
+
+\subsection{Preference scales and reward transformations}
+
+In information-theoretic bounded rationality an agent trades off expected utility against a cost of departing from a reference distribution. Kuhn \paperref{Kuhn2026} derives a single-step divergence over states in an MDP and over states and observations in a POMDP. The latter has the joint form of Equation~\eqref{eq:feef}. Equivalence requires matching reference distributions and preference scales. Doubling rewards \(0,1\) preserves the preferred action, but with equal prior weights and unit inverse temperature the Gibbs odds increase from \(e\) to \(e^2\).
+
+Reward transformations can also preserve choice probabilities. For a finite MDP, redistributing \(R(s,a,s')\) among successor states while preserving its conditional mean for every \((s,a)\) leaves expected values unchanged \paperref{S03}. A change in the transition kernel can break this equality. By comparison, adding \(\gamma\Phi(s')-\Phi(s)\) at each step shifts discounted return over \(H\) steps by
+\[
+ \sum_{t=0}^{H-1}\gamma^t\{\gamma\Phi(s_{t+1})-\Phi(s_t)\}
+ =\gamma^H\Phi(s_H)-\Phi(s_0)
+\]
+With zero terminal potential, the shift is constant for a given starting state under any transition kernel \paperref{Q1-02}. Both transformations, under their respective conditions, preserve optimal action sets and softmax probabilities derived from values at a fixed temperature.
+
+\clearpage
+\section{Proposed evaluation protocols}
+\label{sec:protocol}
+
+\subsection{Agent comparisons}
+
+For replay, supply the same history, transition and observation models, context prior, learning rule and belief at the decision point. Fix the action space, horizon, search budget and mapping from scores to responses. Building on the common learner in \paperref{S01} and the ablations in \paperref{Millidge2020}, remove only the epistemic term within the same planner at fixed preference scale and policy entropy weight. Record the conditional action distributions. The reward baseline should retain the value of future responses in Equation~\eqref{eq:pomdp-bellman}.
+
+For free interaction, match initial knowledge, total interaction steps, hardware and tuning budgets on training environments. We propose one second per action for updating and planning combined, adapting the time limit used by Ye et al. \paperref{Q3-30}. Record task returns at the same end-of-training point. For an aggregate across tasks, prespecify normalization anchors and use equal numbers of runs per task. The interquartile mean averages the middle half of normalized scores. To quantify uncertainty for this fixed set of tasks, resample runs within tasks, preserving paired seeds where applicable \paperref{Agarwal2021}. Report individual task results alongside the aggregate.
+
+\subsection{Next-choice prediction for an observed participant}
+
+The primary target is the next free choice of a previously observed participant in the repeated Horizon Task \paperref{S08,S18}. Use the first block for initialization. From the second block, include every free choice with a recorded history and response for both models. At each cutoff apply the following forward procedure, drawing on leave-future-out validation \paperref{S07} and safeguards against leakage \paperref{Kapoor2023}.
+
+\begin{enumerate}
+\item Restrict preprocessing, population priors, fitting, tuning and selection to data available before the response. Tune at inner cutoffs within the admissible past. Use a prespecified fixed configuration when history is insufficient.
+\item Give each model \(m\) the same history \(h_{t-1}\) and currently available information \(x_t\), including the horizon and permissible actions. Save the probability vector \(p_{m,t}(\cdot)=p_m(\cdot\mid h_{t-1},x_t)\) before revealing the response.
+\item Score both predictions when the action \(a_t\) becomes available. Update the history with the action and feedback only as each becomes observable. Flag repeated stimuli for separate analysis.
+\end{enumerate}
+
+For a comparison of objectives, share the learner, beliefs and response parameters. For whole-model prediction, let each model estimate its own parameters from the permitted data. The log probability of the observed choice is a strictly proper score with larger values preferred, the negative of log loss \paperref{Gneiting2007}. The paired difference in nats is
+\begin{equation}\label{eq:log-score-diff}
+\Delta_t = \ln p_{1,t}(a_t) - \ln p_{2,t}(a_t)
+\end{equation}
+In Equation~\eqref{eq:log-score-diff}, probabilities 0.8 and 0.5 give about \(0.470\) nats in favor of model 1. Require positive probabilities for all permissible actions for a finite comparison. A zero probability assigned to the observed choice yields a score of \(-\infty\), and two such scores have undefined difference. Report any violation and withhold the finite comparison without deleting the trial or changing its probability after the fact.
+
+The primary estimate pools the paired differences and divides their sum by the number of eligible choices. A participant with twice as many choices has twice the weight. Report trial counts, incomplete cases and each participant's mean. For independent participants, form a 95\% interval by resampling participants with replacement, keeping their sequences and paired predictions together. Take the 2.5th and 97.5th percentiles of the pooled means. Refit and reevaluate within every replicate when estimating shared components from the sample. For a single participant, describe the sequence without a population interval.
+
+A concentrated prediction is sharp but may be poorly calibrated \paperref{Gneiting2007}. To check calibration, group predicted probabilities of choosing right into prespecified bins and compare each bin's mean prediction with the observed frequency on test trials.
+
+\subsection{New participants and new stimuli}
+
+For a new participant, exclude the participant and any dependent group before tuning or training. Score the first free choice under the fixed population model separately from later predictions that adapt to the participant's observed history. For a new stimulus, hold out every occurrence of its identifier across all participants before tuning. In the repeated Horizon Task that identifier includes the forced choices in order and their rewards. Score only the first exposure per participant, updating beliefs from admissible history with fixed parameters. Apply each separation rule and temporal cutoff to preprocessing as well as model fitting.

@@ -1,0 +1,52 @@
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,array,booktabs,graphicx,xcolor,longtable,caption}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=99,giveninits=true,isbn=false]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\tracinglostchars=2
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthor},pdfsubject={\PaperSubtitle},pdfkeywords={\PaperKeywords},pdflang={en-US}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{10pt}
+\setlength{\LTpost}{10pt}
+\linespread{1.08}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newcommand{\paperref}[1]{\cite{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\displayhead}[1]{\textbf{#1}}
+\newcommand{\optionalmeta}[1]{\ifdefempty{#1}{}{\par\small #1}}
+\newcommand{\optionalemail}[1]{\ifdefempty{#1}{}{\par\small\texttt{#1}}}
+\newenvironment{paperfrontpage}{%
+  \thispagestyle{empty}\vspace*{12mm}
+  \begin{center}
+    {\LARGE\bfseries\PaperTitle\par}
+    \vspace{3mm}
+    {\Large\color{black!75}\PaperSubtitle\par}
+    \vspace{9mm}
+    \begin{minipage}[t]{.48\textwidth}\centering
+      {\small Student\par}\smallskip
+      {\large\bfseries\PaperAuthor\par}
+      \optionalmeta{\AuthorAffiliation}\optionalemail{\AuthorEmail}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.48\textwidth}\centering
+      {\small Supervisor\par}\smallskip
+      {\large\bfseries\PaperSupervisor\par}
+      \optionalmeta{\SupervisorAffiliation}\optionalemail{\SupervisorEmail}
+    \end{minipage}
+  \end{center}
+  \vspace{10mm}
+}{\clearpage}
+\newcommand{\glossaryentry}[1]{\par\addvspace{5pt}\noindent\textbf{#1}\par\nopagebreak[4]\noindent}
+\renewcommand*{\bibfont}{\normalfont\small}
+\setlength{\bibitemsep}{.6em}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}

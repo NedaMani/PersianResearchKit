@@ -1,0 +1,42 @@
+\section{What human choices reveal about information seeking}
+\label{sec:identifiability}
+
+\subsection{Cue purchases and competing motives}
+
+Suppose a player buys the timely cue at \(h=0\). Can we infer that the player values information for its own sake? With linear utility and a price \(c\), the net benefit is \(3-c\). Give a second player an additional benefit of one reward unit for learning the location. Both buy at \(c=1\). At \(c=3.5\), the gains from buying are \(-0.5\) and \(+0.5\), respectively, so only the second player buys. Varying price can separate the two predictions under these assumptions. The additional unit is an illustrative preference, independent of the numerical units used to measure information gain.
+
+Risk aversion complicates this test. In Kuhn's T-maze \paperref{Kuhn2026}, a player can use a cue to secure one unit or take an equal chance of zero or two. Both options have mean reward one. With utility \(U(r)=r^\alpha\), \(0<\alpha<1\), the gamble has expected utility \(2^{\alpha-1}<1\), so the player strictly prefers the cue. Utility curvature changes willingness to pay, and response sensitivity changes how sharply purchase probability falls near the threshold. In other settings, even complete knowledge of the optimal actions can leave the reward ambiguous \paperref{S03,Q1-02}. Appendix~\ref{sec:technical} gives two examples of this identifiability problem.
+
+Removing the opportunity to act rules out one explanation for a purchase. In the card task of Rodriguez Cabrero et al. \paperref{Q2-11}, 75 participants spent an average of 7.4\% of their earnings to see outcomes that would be revealed free of charge after five seconds. Early revelation changed neither the prize nor the duration of a trial. In a separate lottery experiment, participants were willing to wait for information on 55.1\% of gain trials and 35.6\% of loss trials \paperref{S15}. Money and time are different costs, so the percentages cannot be read as estimates of a common willingness to pay.
+
+Several motives remain plausible. Bennett et al. \paperref{Q2-07} relate the reward for becoming informed to the value of the informed state in their model. Kreps and Porteus \paperref{S12} show how the curvature of continuation utility can favor early or late resolution of uncertainty. A simple calculation illustrates why timing matters. Consider the entropy sequences \((1,0,0)\) and \((1,1,0)\). Undiscounted entropy reductions sum to 1 in both. The cumulative uncertainty before termination is 1 in the first sequence and 2 in the second. A cost per period of uncertainty thus favors early revelation where an unweighted sum of reductions leaves the player indifferent.
+
+\subsection{Exploration when another choice remains}
+
+Wilson et al. \paperref{S08} varied the opportunity to use information in the Horizon Task. After four forced samples from two options, participants had either one or six free choices. With six, the first free sample could guide five more choices. Equal forced sampling supplied two observations per option. Unequal sampling supplied three from one option and one from the other (Figure~\ref{fig:horizon}).
+
+\input{english/assets/figures/horizon}
+
+In the analysis of 30 participants, Wilson et al. found evidence for both directed and random exploration \paperref{S08}. Under unequal sampling, a greater tendency to choose the less sampled option shifts the reward difference at which either option is equally likely. Under equal sampling, a flatter response curve means that the observed reward difference predicts the choice less strongly. These measures describe behavior. Calling the second pattern random leaves open whether the same stimulus would elicit the same response again.
+
+Wang and Wilson \paperref{S18} repeated games covertly, reproducing the forced choices and their outcomes. In the 65 participants retained for analysis, their model attributed 14.25\% of the variance in random exploration to a deterministic component (95\% interval 4.90--28.81\%). This is a lower bound on the stimulus-dependent share under their model. Its denominator is the sum of the deterministic and random noise variances, so it cannot be interpreted as a fraction of trials.
+
+Choice history provides another source of apparent consistency. In two-step tasks, Brands et al. \paperref{Q4-16} modeled perseveration extending beyond the immediately preceding trial. In sequential sampling without an exploitation trade-off, Alméras et al. \paperref{Q2-15} distinguished repeated sampling to reduce local uncertainty from sampling the most uncertain option. These tasks suggest alternatives to a general information bonus. Their relevance to the Horizon Task depends on whether those mechanisms predict the specific changes in slope and indifference point.
+
+\subsection{Direct comparisons on the same choices}
+
+In each study in Table~\ref{tab:human}, competing models explain the same human choices. The comparisons differ in which components vary together and how the authors judge a successful explanation.
+
+\input{english/assets/tables/human-comparison}
+
+Different learners can assign different probabilities to the same outcome. In the two-step analysis of Gijsen et al.~\paperref{Q4-12}, the AIF model used beta distributions for outcome probabilities and allowed forgetting for unchosen actions. Zhang et al. \paperref{Q4-22} likewise used RL comparators without the same Bayesian context inference and information incentive. Hakimi et al. \paperref{Q4-18} examined the learner more directly. Their exploratory comparisons suggested that Bayesian belief updating accounted for much of the advantage of the favored AIF model. Together these results motivate comparisons that give both choice rules the same beliefs.
+
+A second issue is which behavior the score rewards. Chou et al. \paperref{Q4-17} fit 17 RL and 11 AIF models. Protected exceedance probability favored the best-fitting AIF model over the best-fitting RL model in both samples. This statistic assesses which model is more frequent in a population while allowing for equal model frequencies. Top-1 accuracy counts trials on which the most probable action was the observed one. Subtracting the RL accuracy from the AIF accuracy gives \(+0.396\) percentage points in Taiwan and \(-0.478\) in Tulsa. The small differences establish neither statistical equivalence nor superiority in forecasting future choices.
+
+The ranking can also depend on whom the analysis includes. Adams et al. \paperref{Q4-09} found that the AIF model moved from fifth place overall to first in a subgroup defined by late task performance. Conditioning on performance changes the population to which a result applies. An explanation of behavior among participants who learned the contingencies may poorly describe how other participants struggled to learn them.
+
+\subsection{Fit and prediction over time}
+
+A simulated recovery test asks whether the fitted procedure can recognize a known generating model \paperref{Q4-07}. Predicting the next response of a person requires a separate test. For example, Wu et al. \paperref{Q4-21} held out a complete round of spatial exploration and estimated parameters on other rounds. A later round can inform a prediction for an earlier held-out round in that design. This is appropriate for some questions about generalization across rounds but gives a forecaster information unavailable at the time of choice.
+
+For a participant already under observation, a forward test allows earlier choices and excludes later ones from every fitting and tuning step \paperref{S07}. Preprocessing across the full dataset or sharing dependent observations across a split can undermine this separation \paperref{Kapoor2023}. These are design risks. The studies in Table~\ref{tab:human} report fits to observed choices. Such fits do not imply that leakage occurred.

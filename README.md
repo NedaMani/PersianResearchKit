@@ -44,6 +44,32 @@ After setup completes:
 
 - Compile the manuscript anytime with `latexmk` (output written to `build/main.pdf`).
 
+## Building the Persian and English manuscript editions
+
+Run the following commands from the repository root using the installed XeLaTeX,
+Biber, and latexmk toolchain.
+
+| Edition | Command | PDF |
+|---|---|---|
+| Persian | `latexmk` (or `latexmk main.tex`) | [build/main.pdf](build/main.pdf) |
+| English | `latexmk main-en.tex` | [build/main-en.pdf](build/main-en.pdf) |
+
+Both use the existing `.latexmkrc` and write separate job outputs under
+`build/`. To force a fresh build of an edition, add `-g` to its command.
+
+The Persian entry point remains `main.tex`, with its existing `config/`,
+`sections/`, and `assets/` files. The English entry point is
+`main-en.tex`, with English metadata, preamble, sections, figures, and tables
+under `english/`. Its single-column layout and Latin typography are tailored to
+English prose and long equations. Both editions use `bibliography/references.bib`
+and the bundled Latin fonts. Citation keys and scientific cross-reference labels
+are shared across editions. When updating scientific content, update the corresponding
+English and Persian components together.
+
+The [English edition reports](ENGLISH_EDITION_REPORTS/00_EXECUTIVE_SUMMARY.md)
+record the academic adaptation, terminology choices, bilingual fidelity audit,
+and final quality checks in Persian.
+
 ## Recommended Setup
 
 For the best AI-assisted academic research and writing experience, the recommended setup is:

@@ -1,0 +1,36 @@
+\section{Learning and memory in changing environments}
+\label{sec:volatility}
+
+A wrong cue could reflect a sensor error, a switch of the prize or a change in the sensor's reliability. An agent that learns from every error in the same way risks discarding useful evidence. We use \emph{volatility} for changes in the underlying contingencies. Even a high switch probability in Section~\ref{sec:doors} describes a fixed transition law if \(h\) stays constant.
+
+\subsection{Which part of the model should change?}
+
+Schwartenbeck et al. \paperref{Schwartenbeck2019} distinguish information about the present hidden state (salience) from information about model parameters (novelty). A player can infer the location of today's prize while accumulating evidence about the cue's accuracy across days. A third possibility is to compare alternative structures for the mapping from states to observations \paperref{Friston2026}. These targets of learning can operate on different timescales. Their order depends on which features of the task persist.
+
+Representing a change as a switch between familiar states can speed recovery. In a reversal simulation, the agent of Schwartenbeck et al. resumed sampling the cue after negative feedback raised uncertainty about its context \paperref{Schwartenbeck2019}. Consider instead an agent that estimates a single probability by accumulating counts. With \(n\) total counts including prior pseudocounts and current mean \(m\), a binary observation \(x\) changes the mean by \((x-m)/(n+1)\). A long stable history can thus delay adjustment after a reversal. This calculation describes a learner that retains its counts. A learner that discounts old evidence or retrieves a different context need not show the same lag.
+
+The distinction helps explain the results of Sajid et al. \paperref{Q3-13}. On a stationary \(3\times3\) Frozen Lake map, AIF and Bayesian RL earned nearly identical mean scores (99.88 and 99.76). When the goal and hole exchanged locations five times in 500 episodes, the scores were 98.90 and 64.39, respectively. Q-learning with fixed exploration probability 0.1 scored 66.08 on the changing map. The AIF agent already represented the two configurations as latent contexts. The Bayesian RL agent sampled 50 models without that context representation and took roughly 40 episodes to adapt after the first switch. The changing map rewarded the ability to reuse a familiar configuration. The comparison leaves open how much of the gap would survive with the same contexts available to both agents.
+
+\subsection{What a shared learner can reveal}
+
+Marković et al. \paperref{S01} compared bandit policies by the expected reward forgone relative to choosing the best arm on each trial. They reported cumulative regret for stationary bandits and regret per trial for switching bandits. All used exact Bayesian updating in stationary bandits and the same adaptive forgetting rule, surprise minimization learning (SMiLe), in switching bandits. Within each environment the comparison therefore tests how agents act on a common form of belief. Once agents choose different arms, the observations they learn from can still diverge.
+
+\input{english/assets/tables/bandit-maze-comparison}
+
+The approximate AIF policy lost its early advantage as the stationary task continued (Table~\ref{tab:paths}, panel A). In switching tasks, the AIF policies were competitive at higher change rates and greater difficulty. Even here the approximation mattered. At the lower switch rate shown in the table, a Bayesian upper confidence bound policy had lower regret than the approximate policy and similar regret to the exact one. A claim about the benefit of adaptive forgetting would require varying the learner itself.
+
+In the continuous T-maze of Matsumoto et al. \paperref{S19}, the agent visited the cue in every trial with a one-step memory window but reached the goal in only 36\%. With a 60-step window the corresponding rates were 96\% and 97\% (Table~\ref{tab:paths}, panel B). Visits alone would have obscured the effect of the window length. Both rates use all trials as the denominator, so some successful trials involved no cue visit.
+
+\subsection{Learning a rule and revising it}
+
+Friston et al. \paperref{Friston2026} studied a stationary three-ball task with 81 possible rules. Bayesian model reduction compares reduced versions of a model using evidence accumulated under the fuller model. The score counted correct outcomes minus incorrect ones. Mean cumulative scores rose from 51 without information gain to 89.2 with state information gain and 150 when exploration also targeted parameters and models. One of 64 simulations with the full incentive settled on the wrong rule. The study compared variants of the same approach and included no RL baseline.
+
+Choosing a rule and reinforcing it are separate operations. In the worked simulation the log odds crossed a threshold of 16 nats. The authors describe multiplying the selected model's Dirichlet counts by a large factor, such as 512, to reduce further novelty seeking \paperref{Friston2026}. We hypothesize that reinforced counts could impede recovery if the rule subsequently changed. The stationary task cannot show whether a context switch would bypass that inertia.
+
+\subsection{Human responses to surprising outcomes}
+
+A lasting change and a single outlier call for opposite responses. In a circular prediction task with 39 participants, Nassar et al. \paperref{nassar2019} found that people learned more from surprising outcomes in change-point blocks and less in blocks with occasional random outliers. The interaction between surprise and condition had mean coefficient \(0.71\) (standard error \(0.07\), \(p=4\times10^{-12}\)). A larger P300 response in the electroencephalogram also predicted opposite changes in learning across the two conditions. The participants had instructions about the statistical contexts.
+
+Behavior can also change when an old memory becomes relevant again. In sensorimotor experiments with 40 participants, the contextual inference model of Heald et al. \paperref{heald2021} fit the data better by the Bayesian information criterion (BIC) than single-context alternatives, including a dual-rate model. Reweighting existing memories could account for recovery when a familiar context returned. Latent-cause models of extinction also allow an apparently lost association to persist \paperref{Q3-26}.
+
+The two experiments constrain different explanations of rapid adaptation. Nassar et al. varied whether a surprise predicted later observations. Heald et al. examined when earlier learning reappeared. Either process could affect the apparent speed of relearning on a changing map. Neither experiment directly compares AIF with RL or establishes a unique neural implementation.

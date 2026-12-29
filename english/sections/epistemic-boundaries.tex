@@ -1,0 +1,85 @@
+\section{Objectives and the value of information}
+\label{sec:epistemic}
+
+\subsection{How much is a cue worth?}
+\label{sec:doors}
+
+Consider the two doors from the introduction. Each door is equally likely to hide the prize. A correct guess earns 10 units and a wrong guess earns zero. The player can buy a cue for one unit. It identifies the initial prize location correctly with probability 0.8 for either door. The player maximizes expected net reward in a single round.
+
+If the prize stays put, guessing without a cue earns 5 on average. Following a timely cue raises the gross return to 8. The player earns 7 after paying for the cue, a gain of 2 over guessing. If the cue arrives after an irreversible guess but before the outcome is revealed, it conveys just as much information about the initial location. Buying it now yields an expected net return of 4 (Figure~\ref{fig:doors}).
+
+The \emph{gross instrumental value of information} (VOI) is the difference between the best expected returns with and without access to the signal, before charging for it. With free, immediate access and unchanged options and dynamics, a decision maker can ignore the signal and retain the original policy \paperref{S20,Q1-21}. Gross value is therefore nonnegative. It is positive if conditioning the continuation on the signal improves expected return, even when some realizations leave the original action unchanged.
+
+\input{english/assets/figures/door-timeline}
+
+Now let the prize switch doors with known probability \(h\) after the cue is generated and before the door opens. The switch is independent of cue error. Both buyers and nonbuyers open their doors at the same time, with no discounting. For a timely cue let \(p(h)\) denote the success probability when following it and \(q^*(h)\) the probability under optimal use.
+\begin{equation}\label{eq:door-policy}
+\begin{aligned}
+p(h)&=0.8(1-h)+0.2h=0.8-0.6h,\\
+q^*(h)&=\max\{p(h),1-p(h)\}
+\end{aligned}
+\end{equation}
+By Equation~\eqref{eq:door-policy}, a player should follow the cue below \(h=1/2\) and choose the other door above it. At \(h=1/2\) the cue tells the player nothing about the final location. Relative to guessing, the gross value \(B\), net gain from buying \(\Delta\) and value of having the option to buy \(W\) are
+\begin{equation}\label{eq:door-value}
+\begin{aligned}
+B(h)&=10q^*(h)-5=3|1-2h|,\\
+\Delta(h)&=B(h)-1,\qquad W(h)=\max\{0,\Delta(h)\}
+\end{aligned}
+\end{equation}
+By Equation~\eqref{eq:door-value}, buying pays when \(h<1/3\) or \(h>2/3\). At either boundary the player is indifferent. Between the boundaries the player should decline, even though the cue has positive gross value everywhere except at the midpoint. With a certain switch the player earns 8 before costs by reversing the cue. Frequent change can be predictable.
+
+\subsection{Reward and the opportunity to act}
+
+A partially observable Markov decision process (POMDP) makes the timing argument precise. Suppose the model is known and the state, action and observation spaces are finite. The belief \(b\) is a distribution over hidden states given the observed history. Together with the remaining horizon, it summarizes what the agent needs for optimal control \paperref{Q1-21}. At time \(t\), action \(a\) earns expected reward \(r(b,a)=\sum_s b(s)R(s,a)\). The agent then receives observation \(o\), including any informative reward feedback, and updates its belief to \(\mathcal{B}(b,a,o)\) by Bayes' rule. With discount factor \(0<\gamma\leq1\) and terminal value \(V_H=0\), the optimal value satisfies
+\begin{equation}\label{eq:pomdp-bellman}
+\begin{aligned}
+V_t(b) = \max_{a \in A} \Bigl\{ &r(b,a) \\
+&+ \gamma \sum_o P(o \mid b,a)\, V_{t+1}\bigl(\mathcal{B}(b,a,o)\bigr) \Bigr\}
+\end{aligned}
+\end{equation}
+The critical feature is the order of observation and choice. Each term in the sum allows the next action to depend on the observation. An inspection can carry a negative immediate reward and still be optimal if the discounted continuation compensates for its price and any opportunity lost by waiting. Adding the gross value of 3 to the two-door buyer's net return of 7 would count the benefit twice.
+
+Planning with a known model provides a benchmark for RL under partial observability. A model-free learner can acquire action values without simulating transitions at choice time \paperref{Q3-13}. A Bayes-adaptive POMDP instead extends the belief to include unknown model parameters \paperref{Q3-03}. With only task rewards, both state and parameter information matter through their consequences for future returns. If the cue teaches the player about a sensor used in later rounds, even feedback after a guess can have instrumental value. The single-round calculation deliberately excludes this possibility.
+
+Other objectives reward different aspects of exploration. Variational information maximizing exploration (VIME) adds a bonus for changes in beliefs about the parameters of the dynamics \paperref{Q3-05}. A belief-dependent reward can favor a low level of uncertainty \paperref{Araya2010}. Policy entropy regularization favors a spread of action probabilities \paperref{Q1-08}. Randomizing between two equally familiar actions can increase policy entropy without teaching the agent anything. Appendix~\ref{sec:technical} distinguishes these quantities from the trajectory entropies used in control \paperref{Molloy2024}.
+
+\subsection{What active inference rewards}
+
+An AIF agent uses a generative model to predict observations from hidden states. It can infer the present state by minimizing variational free energy (VFE), a bound on the surprisal of an observation \paperref{Q2-17}. To compare future policies, many discrete models minimize expected free energy (EFE) \paperref{Q1-15,Q1-19}. Here \(P(o_\tau\mid C)\) specifies how strongly the agent prefers each outcome at time \(\tau\). It can differ from the predicted probability of that outcome.
+
+Consider a discrete formulation with state information gain and fixed parameters. Let \(Q(o_\tau,s_\tau\mid\pi)=P(o_\tau\mid s_\tau)Q(s_\tau\mid\pi)\) be the predictive joint distribution under plan \(\pi\) from belief \(b\). Assume positive preferences on its outcome support and compute all marginals and conditionals from this joint distribution. Writing \(D_{\mathrm{KL}}\) for Kullback--Leibler divergence and \(\mathcal H\) for entropy, we can express the contribution of one step in two ways \paperref{Q2-17,Q1-19}.
+\begin{align}\label{eq:efe-decomp}
+G_\tau(\pi; b) &= \underbrace{D_{\mathrm{KL}}\bigl(Q(o_\tau \mid \pi)\parallel P(o_\tau \mid C)\bigr)}_{\text{Risk}} \nonumber\\
+&\quad + \underbrace{\mathbb{E}_{Q(s_\tau \mid \pi)}\bigl[\mathcal{H}[P(o_\tau \mid s_\tau)]\bigr]}_{\text{Ambiguity}} \nonumber\\
+&= \underbrace{-\mathbb{E}_{Q(o_\tau \mid \pi)}[\ln P(o_\tau \mid C)]}_{\text{Preference cost}} \nonumber\\
+&\quad - \underbrace{\mathbb{E}_{Q(o_\tau \mid \pi)}\bigl[D_{\mathrm{KL}}\bigl(Q(s_\tau \mid o_\tau, \pi)\parallel Q(s_\tau \mid \pi)\bigr)\bigr]}_{\text{Expected information gain (EIG)}}
+\end{align}
+Risk here measures the discrepancy between predicted and preferred outcomes. Ambiguity measures the uncertainty in observations that would remain if the state were known. The second form follows by subtracting conditional observation entropy from marginal observation entropy. The difference is mutual information between the hidden state and observation. The identity can hold even for an inaccurate model of the world. Substituting a separately approximated posterior only in the last line introduces an error of indeterminate sign.
+
+\begin{samepage}
+The two-door task illustrates why the target of learning matters. The cue matches the final location with probability \(p(h)\) from Equation~\eqref{eq:door-policy}. Let \(H_2\) denote binary entropy in nats. The two locations are each equally likely before the cue, so
+\[
+\begin{aligned}
+H_2(p)&=-p\ln p-(1-p)\ln(1-p),\\
+ I(\text{initial location};\text{cue})&=\ln 2-H_2(0.8),\\
+ I(\text{final location};\text{cue})&=\ln 2-H_2(p(h))
+\end{aligned}
+\]
+At \(h=1/2\) the second gain vanishes while the first stays positive. A player who values knowing the initial location may still buy the cue. Predicting a purchase requires specifying how much that player values a nat of information relative to a unit of reward.
+\end{samepage}
+
+For the additive version let \(G(\pi;b)=\sum_\tau G_\tau(\pi;b)\). A common discrete choice rule combines this score with a prior \(E(\pi)\) over policies \paperref{Q1-18}.
+\begin{equation}\label{eq:policy-posterior}
+P(\pi \mid b) \propto E(\pi)\exp\bigl[-\eta G(\pi; b)\bigr]
+\end{equation}
+In Equation~\eqref{eq:policy-posterior}, the policy precision \(\eta>0\) controls how strongly differences in \(G\) influence choice relative to the prior. Changing preference strength inside \(C\) alters the balance between outcomes and information within \(G\). A habit favoring inspection can also raise the probability of buying a cue. These influences complicate the interpretation of human choices in Section~\ref{sec:identifiability}.
+
+\subsection{When different objectives agree}
+
+Even an explicit information term can leave every action ranking unchanged. In a linear Gaussian state space model with known, fixed matrices and additive control, the action shifts the predicted mean while the covariance evolves independently of the action. Koudahl et al. \paperref{Koudahl2021} show that the epistemic term is then constant across controls and the criterion reduces to KL control up to an additive constant. A sensor whose noise depends on the action would remove the basis for this argument.
+
+A second route to agreement is to increase the weight of reward. Da Costa et al. \paperref{Q1-15} study finite Markov decision processes (MDPs) with known transitions and finite state rewards. They assign a trajectory \(\sigma\) preference proportional to \(\exp(\beta R(\sigma))\), where \(R(\sigma)\) sums undiscounted rewards. As \(\beta\to+\infty\), their Theorem~1 guarantees Bellman optimality for the standard scheme at one step. Theorem~2 extends the guarantee to any finite horizon for a recursive scheme based on backward induction. Entropy can still break reward ties.
+
+The distinction concerns what the agent evaluates today. The standard scheme scores fixed action sequences and pools their weights by first action. Replanning tomorrow after seeing a cue cannot, by itself, give today's fixed sequence credit for responding to that cue. In the two-door task, buying and committing in advance to either door earns 4 on average at \(h=0\). A plan that conditions the guess on the cue earns 7. Sophisticated inference represents such branching explicitly \paperref{Q1-12}. Approximate search may still miss a valuable branch.
+
+For the finite POMDP with known model, exact state inference and the same preference limit, Proposition~4 of Da Costa et al. \paperref{Q1-15} places EFE-minimizing sequences among reward-maximizing sequences. Its comparison class matters. Optimality among sequences alone gives no such guarantee over all observation-contingent policies. Likewise, the formal correspondences examined by Sweeney et al. \paperref{Q1-18} exclude precision updating and objectives for information gain about model parameters. Learning those parameters becomes central when the reliability of the cue itself is uncertain.
