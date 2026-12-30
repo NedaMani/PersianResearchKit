@@ -1,0 +1,45 @@
+\begin{figure*}[t]
+\centering
+\begin{latin}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small,
+ stage/.style={minimum width=34mm,minimum height=14mm,align=center,
+ rounded corners=1.5pt,inner sep=2pt,line width=.55pt},
+ link/.style={->,line width=.75pt}]
+\definecolor{history}{HTML}{205673}
+\definecolor{belief}{HTML}{17665A}
+\begin{scope}[color=history]
+\node[anchor=west,font=\bfseries] at (0,12) {POMCP};
+\node[anchor=east] at (158,12) {\rl{شبیه‌سازی در درخت تاریخچه‌ها}};
+\begin{scope}[every node/.style={stage,draw=history,fill=history!5,text=black}]
+\node (p1) at (17,0) {\rl{نمونه از باور ریشه}\\ \(s\sim B(h)\)};
+\node (p2) at (58,0) {\rl{انتخاب کنش در درخت}\\ \((s',o,r)\sim G(s,a)\)};
+\node (p3) at (99,0) {\(hao\) \rl{ادامه با تاریخچهٔ}\\ \rl{شبیه‌سازی ادامه در گره تازه}};
+\node (p4) at (140,0) {\rl{بازگشت بازده}\\ \(R=r+\gamma R'\)};
+\end{scope}
+\draw[link] (p1)--(p2);
+\draw[link] (p2)--(p3);
+\draw[link] (p3)--(p4);
+\draw[link] (p4.south)--++(0,-6) -| (p1.south);
+\node[fill=white] at (78.5,-13) {\rl{به‌روزرسانی شمار بازدید و میانگین بازده کنش در مسیر بازگشت}};
+\end{scope}
+\begin{scope}[color=belief,yshift=-34mm]
+\node[anchor=west,font=\bfseries] at (0,12) {AcT};
+\node[anchor=east] at (158,12) {\rl{گسترش درخت باورهای پیش‌بینی‌شده}};
+\begin{scope}[every node/.style={stage,draw=belief,fill=belief!5,text=black}]
+\node (a1) at (17,0) {\rl{آغاز از باور کنونی}\\ \(\mathbf{x}_t\)};
+\node (a2) at (58,0) {\rl{انتخاب شاخه با توجه به}\\ \rl{امتیاز و شمار بازدید}};
+\node (a3) at (99,0) {\rl{گسترش با کنش تازه}\\ \(\mathbf{x}'=\mathbf{B}(u')\mathbf{x}\)};
+\node (a4) at (140,0) {\rl{ارزیابی برگ}\\ \(G_\Delta=\delta^\tau G(v_\tau)\)};
+\end{scope}
+\draw[link] (a1)--(a2);
+\draw[link] (a2)--(a3);
+\draw[link] (a3)--(a4);
+\draw[link] (a4.south)--++(0,-6) -| (a1.south);
+\node[fill=white] at (78.5,-13) {\rl{به‌روزرسانی شمار بازدید و میانگین امتیاز برگ در مسیر بازگشت}};
+\end{scope}
+\end{tikzpicture}
+\end{latin}
+\caption{یک تکرار جست‌وجو پیش از اجرای کنش واقعی. طرح تألیفی بر پایهٔ الگوریتم ۱ سیلور و ونس \paperref{S22} و الگوریتم ۱ مایستو و همکاران \paperref{Maisto2025}. در بالا، شبیه‌ساز \(G\) حالت بعد، مشاهده و پاداش را تولید می‌کند و \(R'\) بازده ادامه است. در پایین، ماتریس گذار \(\mathbf{B}\) باور را پیش می‌برد و \(G\) انرژی آزاد مورد انتظار برگ در عمق \(\tau\) است. پیکان بازگشت تکرار جست‌وجو از همان ریشه را نشان می‌دهد.}
+\label{fig:planner-loops}
+\end{figure*}

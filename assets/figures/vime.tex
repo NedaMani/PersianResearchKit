@@ -1,0 +1,34 @@
+\begin{figure*}[t]
+\centering
+\begin{latin}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\small,
+ box/.style={draw,rounded corners=1.5pt,inner sep=3pt,align=center,
+ minimum height=13mm,minimum width=30mm,line width=.55pt,text=black},
+ flow/.style={->,line width=.75pt}]
+\definecolor{model}{HTML}{205673}
+\definecolor{policy}{HTML}{17665A}
+\node[box,draw=black!70,fill=black!3] (sample) at (15,0)
+ {\rl{گذار مشاهده‌شده}\\ \((s_t,a_t,s_{t+1})\)};
+\begin{scope}[color=model]
+\node[box,fill=model!5] (memory) at (59,11) {\rl{ذخیره در حافظهٔ بازپخش}\\ \rl{و نمونه‌گیری تصادفی}};
+\node[box,fill=model!5] (fit) at (100,11) {\rl{برازش مدل بیزی پویایی}\\ \rl{با داده‌های بازپخش}};
+\node[box,fill=model!5] (model) at (141,11) {\rl{باور به‌روز دربارهٔ}\\ \rl{پارامترهای مدل}};
+\draw[flow] (sample.east)--++(6,0)|-(memory);
+\draw[flow] (memory)--(fit);
+\draw[flow] (fit)--(model);
+\end{scope}
+\begin{scope}[color=policy]
+\node[box,fill=policy!5] (info) at (59,-11) {\rl{برآورد تغییر باور}\\ \(D_{\rm KL}(q^+\parallel q)\)};
+\node[box,fill=policy!5] (reward) at (100,-11) {\rl{پاداش تقویت‌شده}\\ \(r_t+\eta_{\rm V}\,\widehat I_t\)};
+\node[box,fill=policy!5] (learn) at (141,-11) {\rl{به‌روزرسانی سیاست}\\ \rl{با یادگیری تقویتی}};
+\draw[flow] (sample.east)--++(6,0)|-(info);
+\draw[flow] (info)--(reward);
+\draw[flow] (reward)--(learn);
+\draw[flow] (100,-1) node[above,text=black]{\rl{پاداش تکلیف} \(r_t\)} --(reward.north);
+\end{scope}
+\end{tikzpicture}
+\end{latin}
+\caption{دو کاربرد یک گذار در \lr{VIME}. طرح تألیفی بر پایهٔ الگوریتم ۱ و معادلهٔ ۷ هوت‌هوفت و همکاران \paperref{Q3-05}. در مسیر پایین، \(q\) باور مرجع مدل پویایی و \(q^+\) تقریب باور پس از لحاظ‌کردن همین گذار است. \(\widehat I_t\) واگرایی نرمال‌شده با استفاده از میانهٔ واگرایی‌های پیشین و \(\eta_{\rm V}\) وزن آن است. مسیر بالا آموزش مدل را نشان می‌دهد. ترتیب اجرای دستورها در این طرح نیامده است.}
+\label{fig:vime}
+\end{figure*}
